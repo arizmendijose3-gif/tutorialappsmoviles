@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compartir Tutorial Apps</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .share-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .qr-image {
+            max-width: 300px;
+            margin: 1rem auto;
+        }
+        
+        .share-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .share-link {
+            display: block;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .url-box {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>📤 Compartir App</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Inicio</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="share-container">
+                <h2>🔗 Compartir Tutorial de Apps</h2>
+                <p>Una vez que subas tu página, usa estos métodos para compartirla:</p>
+                
+                <!-- Reemplaza esta imagen con tu QR real -->
+                <div class="qr-image">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=TU-URL-AQUI" 
+                         alt="QR Code" 
+                         style="width: 100%; border-radius: 10px;">
+                    <p><small>📷 Escanea con tu cámara</small></p>
+                </div>
+                
+                <div class="url-box">
+                    <strong>URL para compartir:</strong><br>
+                    <span id="shareUrl">https://tu-pagina.com</span>
+                </div>
+                
+                <div class="share-links">
+                    <a href="#" class="share-link" onclick="shareWhatsApp()">
+                        📱 Compartir por WhatsApp
+                    </a>
+                    <a href="#" class="share-link" onclick="shareTelegram()" style="background: #0088cc;">
+                        ✈️ Compartir por Telegram
+                    </a>
+                    <a href="#" class="share-link" onclick="copyUrl()" style="background: #9f7aea;">
+                        📋 Copiar Enlace
+                    </a>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: #e6fffa; border-radius: 8px;">
+                    <h3>🚀 ¿Cómo publicar?</h3>
+                    <ol style="text-align: left; margin-left: 1.5rem;">
+                        <li>Sube tu proyecto a GitHub Pages, Netlify o similar</li>
+                        <li>Reemplaza la URL en el código QR</li>
+                        <li>¡Comparte el enlace con quien quieras!</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function shareWhatsApp() {
+            const url = document.getElementById('shareUrl').textContent;
+            const text = '¡Mira este tutorial completo de desarrollo de apps móviles! ' + url;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareTelegram() {
+            const url = document.getElementById('shareUrl').textContent;
+            const text = '¡Mira este tutorial completo de desarrollo de apps móviles!';
+            window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function copyUrl() {
+            const url = document.getElementById('shareUrl').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ Enlace copiado: ' + url);
+            });
+        }
+    </script>
+</body>
+</html>

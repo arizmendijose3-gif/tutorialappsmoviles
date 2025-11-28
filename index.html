@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Desarrollo de Apps Móviles</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>📱 Tutorial Apps Móviles</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#sensores">Sensores</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#librerias">Librerías</a>
+                <a href="#depuracion">Depuración</a>
+                <a href="#empaquetado">Empaquetado</a>
+                <a href="#distribucion">Distribución</a>
+                <a href="qr-generator.html" style="background: #48bb78; color: white; padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 500; transition: all 0.3s ease;">
+                    📲 Compartir
+                </a>
+                <button id="loginBtn" class="btn-login">Iniciar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección Sensores -->
+        <section id="sensores" class="section">
+            <h2>🎯 Gestión de Sensores</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Tipos de Sensores</h3>
+                    <ul>
+                        <li><strong>Acelerómetro:</strong> Mide aceleración lineal</li>
+                        <li><strong>Giroscopio:</strong> Detecta rotación y orientación</li>
+                        <li><strong>Magnetómetro:</strong> Brújula digital</li>
+                        <li><strong>GPS:</strong> Posicionamiento global</li>
+                        <li><strong>Proximidad:</strong> Detecta objetos cercanos</li>
+                        <li><strong>Luz ambiental:</strong> Ajusta brillo automático</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Proceso de Gestión</h3>
+                    <ol>
+                        <li><strong>Habilitación:</strong> Solicitar permisos</li>
+                        <li><strong>Obtención:</strong> Leer datos del sensor</li>
+                        <li><strong>Procesamiento:</strong> Filtrar y analizar datos</li>
+                    </ol>
+                    <button id="testSensor" class="btn-primary">Probar Sensor de Movimiento</button>
+                    <button id="testGeo" class="btn-primary">Probar Geolocalización</button>
+                    <button id="stopSensors" class="btn-secondary">Detener Sensores</button>
+                    <div id="sensorData" class="sensor-output"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Servicios -->
+        <section id="servicios" class="section">
+            <h2>⚙️ Servicios y Notificaciones</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Tareas en Segundo Plano</h3>
+                    <p>Las tareas en segundo plano permiten ejecutar procesos incluso cuando la app no está activa.</p>
+                    <button id="demoBackground" class="btn-primary">Simular Tarea Background</button>
+                    <div id="backgroundResult" class="result-output"></div>
+                </div>
+                
+                <div class="card">
+                    <h3>Notificaciones</h3>
+                    <p>Las notificaciones mantienen informado al usuario sobre eventos importantes.</p>
+                    <button id="testNotification" class="btn-primary">Probar Notificación</button>
+                    <button id="requestPermission" class="btn-secondary">Solicitar Permiso</button>
+                </div>
+
+                <div class="card">
+                    <h3>Proveedores de Contenido</h3>
+                    <p>Los Content Providers permiten compartir datos entre aplicaciones de forma segura.</p>
+                    <button id="demoContentProvider" class="btn-primary">Simular Content Provider</button>
+                    <div id="contentProviderResult" class="result-output"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Servicios en la Nube</h3>
+                    <ul>
+                        <li><strong>Firebase:</strong> Backend como servicio</li>
+                        <li><strong>AWS Amplify:</strong> Desarrollo full-stack</li>
+                        <li><strong>Azure Mobile Apps:</strong> Servicios empresariales</li>
+                        <li><strong>Google Cloud:</strong> Infraestructura escalable</li>
+                    </ul>
+                    <button id="showCloudServices" class="btn-primary">Ver Comparación</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Librerías -->
+        <section id="librerias" class="section">
+            <h2>📚 Librerías y Toolkits</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Librerías Populares</h3>
+                    <div class="libraries-list">
+                        <div class="library-item">
+                            <h4>React Native</h4>
+                            <p>Desarrollo nativo con JavaScript</p>
+                            <button class="btn-small" data-library="react-native">Detalles</button>
+                        </div>
+                        <div class="library-item">
+                            <h4>Flutter</h4>
+                            <p>UI toolkit de Google con Dart</p>
+                            <button class="btn-small" data-library="flutter">Detalles</button>
+                        </div>
+                        <div class="library-item">
+                            <h4>Ionic</h4>
+                            <p>Framework web para apps híbridas</p>
+                            <button class="btn-small" data-library="ionic">Detalles</button>
+                        </div>
+                        <div class="library-item">
+                            <h4>Xamarin</h4>
+                            <p>Desarrollo con C# para iOS/Android</p>
+                            <button class="btn-small" data-library="xamarin">Detalles</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Comparativa de Frameworks</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Framework</th>
+                                <th>Lenguaje</th>
+                                <th>Rendimiento</th>
+                                <th>Comunidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>React Native</td>
+                                <td>JavaScript</td>
+                                <td>Alto</td>
+                                <td>Muy Grande</td>
+                            </tr>
+                            <tr>
+                                <td>Flutter</td>
+                                <td>Dart</td>
+                                <td>Muy Alto</td>
+                                <td>En Crecimiento</td>
+                            </tr>
+                            <tr>
+                                <td>Ionic</td>
+                                <td>TypeScript</td>
+                                <td>Medio</td>
+                                <td>Grande</td>
+                            </tr>
+                            <tr>
+                                <td>Xamarin</td>
+                                <td>C#</td>
+                                <td>Alto</td>
+                                <td>Estable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button id="showLibraries" class="btn-primary">Ver Análisis Completo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Depuración -->
+        <section id="depuracion" class="section">
+            <h2>🔧 Depuración y Seguridad</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Herramientas de Depuración</h3>
+                    <ul>
+                        <li>Android Studio Debugger</li>
+                        <li>Xcode Instruments</li>
+                        <li>Chrome DevTools</li>
+                        <li>React Native Debugger</li>
+                        <li>Flutter DevTools</li>
+                    </ul>
+                    <button id="testConsole" class="btn-primary">Probar Consola</button>
+                    <button id="simulateError" class="btn-secondary">Simular Error</button>
+                    <div id="debugOutput" class="result-output"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Mecanismos de Seguridad</h3>
+                    <div class="security-features">
+                        <div class="security-item">
+                            <h4>🔐 Permisos</h4>
+                            <p>Control de acceso a recursos del dispositivo</p>
+                            <button class="btn-small" data-security="permissions">Ejemplo</button>
+                        </div>
+                        <div class="security-item">
+                            <h4>📁 Configuración</h4>
+                            <p>Archivos de configuración seguros</p>
+                            <button class="btn-small" data-security="config">Ejemplo</button>
+                        </div>
+                        <div class="security-item">
+                            <h4>🔒 Cifrado</h4>
+                            <p>Protección de datos sensibles</p>
+                            <button class="btn-small" data-security="encryption">Ejemplo</button>
+                        </div>
+                        <div class="security-item">
+                            <h4>👤 Autenticación</h4>
+                            <p>Login con servicios externos</p>
+                            <button class="btn-small" data-security="auth">Ejemplo</button>
+                        </div>
+                    </div>
+                    <div id="securityExample" class="result-output"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Refactorización de Código</h3>
+                    <p>Mejora la estructura del código sin cambiar su comportamiento externo.</p>
+                    <div class="refactoring-example">
+                        <div class="code-before">
+                            <h4>Antes:</h4>
+                            <pre><code>function processData() {
+    let x = getData();
+    let y = transform(x);
+    let z = calculate(y);
+    showResult(z);
+}</code></pre>
+                        </div>
+                        <div class="code-after">
+                            <h4>Después:</h4>
+                            <pre><code>function processData() {
+    const rawData = getData();
+    const transformedData = transformData(rawData);
+    const result = calculateResult(transformedData);
+    displayResult(result);
+}</code></pre>
+                        </div>
+                    </div>
+                    <button id="showRefactoring" class="btn-primary">Más Ejemplos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Empaguetado -->
+        <section id="empaquetado" class="section">
+            <h2>📦 Herramientas para Empaguetado y Despliegue</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Tipos de Empaguetado</h3>
+                    <div class="package-types">
+                        <div class="package-item">
+                            <h4>APK (Android)</h4>
+                            <p>Paquete de aplicación Android</p>
+                            <button class="btn-info" data-package="apk">Ver Detalles</button>
+                        </div>
+                        <div class="package-item">
+                            <h4>IPA (iOS)</h4>
+                            <p>Paquete de aplicación iOS</p>
+                            <button class="btn-info" data-package="ipa">Ver Detalles</button>
+                        </div>
+                        <div class="package-item">
+                            <h4>PWA (Web)</h4>
+                            <p>Progressive Web App</p>
+                            <button class="btn-info" data-package="pwa">Ver Detalles</button>
+                        </div>
+                        <div class="package-item">
+                            <h4>AAB (Android App Bundle)</h4>
+                            <p>Nuevo formato de Google Play</p>
+                            <button class="btn-info" data-package="aab">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Herramientas de Empaguetado</h3>
+                    <ul class="tools-list">
+                        <li>
+                            <strong>Android Studio</strong> - Para APK y AAB
+                            <button class="btn-small" data-tool="android-studio">Probar Comando</button>
+                        </li>
+                        <li>
+                            <strong>Xcode</strong> - Para IPA
+                            <button class="btn-small" data-tool="xcode">Probar Comando</button>
+                        </li>
+                        <li>
+                            <strong>Capacitor</strong> - Multiplataforma
+                            <button class="btn-small" data-tool="capacitor">Probar Comando</button>
+                        </li>
+                        <li>
+                            <strong>Cordova</strong> - Híbrido
+                            <button class="btn-small" data-tool="cordova">Probar Comando</button>
+                        </li>
+                        <li>
+                            <strong>Expo</strong> - React Native
+                            <button class="btn-small" data-tool="expo">Probar Comando</button>
+                        </li>
+                        <li>
+                            <strong>Flutter CLI</strong> - Flutter
+                            <button class="btn-small" data-tool="flutter">Probar Comando</button>
+                        </li>
+                    </ul>
+                    <div id="packageOutput" class="result-output"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Simulador de Build</h3>
+                    <div class="build-simulator">
+                        <label for="platformSelect">Plataforma:</label>
+                        <select id="platformSelect">
+                            <option value="android">Android</option>
+                            <option value="ios">iOS</option>
+                            <option value="pwa">PWA</option>
+                            <option value="react-native">React Native</option>
+                            <option value="flutter">Flutter</option>
+                        </select>
+                        
+                        <label for="buildType">Tipo de Build:</label>
+                        <select id="buildType">
+                            <option value="debug">Debug</option>
+                            <option value="release">Release</option>
+                            <option value="staging">Staging</option>
+                        </select>
+                        
+                        <button id="startBuild" class="btn-primary">Iniciar Build</button>
+                        <button id="cancelBuild" class="btn-secondary">Cancelar</button>
+                        
+                        <div id="buildProgress" class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div id="buildStatus">Listo para build</div>
+                            <div id="buildLog" class="build-log"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Diferenciación de Herramientas</h3>
+                    <div class="tools-comparison">
+                        <div class="tool-category">
+                            <h4>Nativas</h4>
+                            <p>Android Studio, Xcode</p>
+                            <ul>
+                                <li>Máximo rendimiento</li>
+                                <li>Acceso completo a APIs</li>
+                                <li>Curva de aprendizaje más alta</li>
+                            </ul>
+                        </div>
+                        <div class="tool-category">
+                            <h4>Híbridas</h4>
+                            <p>Cordova, Ionic</p>
+                            <ul>
+                                <li>Desarrollo web</li>
+                                <li>Code sharing</li>
+                                <li>Rendimiento limitado</li>
+                            </ul>
+                        </div>
+                        <div class="tool-category">
+                            <h4>Multiplataforma</h4>
+                            <p>React Native, Flutter</p>
+                            <ul>
+                                <li>Un código, múltiples plataformas</li>
+                                <li>Rendimiento cercano a nativo</li>
+                                <li>Comunidad activa</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button id="compareTools" class="btn-primary">Comparar Detalladamente</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Distribución -->
+        <section id="distribucion" class="section">
+            <h2>🚀 Plataformas y Canales de Distribución</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Plataformas de Distribución</h3>
+                    <div class="platform-cards">
+                        <div class="platform-card" data-platform="play-store">
+                            <h4>Google Play Store</h4>
+                            <p>Requisitos: APK/AAB, $25 fee, políticas de contenido</p>
+                            <button class="btn-platform">Ver Requisitos</button>
+                        </div>
+                        <div class="platform-card" data-platform="app-store">
+                            <h4>Apple App Store</h4>
+                            <p>Requisitos: IPA, $99/año, guidelines estrictos</p>
+                            <button class="btn-platform">Ver Requisitos</button>
+                        </div>
+                        <div class="platform-card" data-platform="huawei">
+                            <h4>Huawei AppGallery</h4>
+                            <p>Requisitos: APK, HMS Core, alternativo</p>
+                            <button class="btn-platform">Ver Requisitos</button>
+                        </div>
+                        <div class="platform-card" data-platform="amazon">
+                            <h4>Amazon Appstore</h4>
+                            <p>Requisitos: APK, compatible con Fire OS</p>
+                            <button class="btn-platform">Ver Requisitos</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Canales de Distribución</h3>
+                    <table class="distribution-table">
+                        <thead>
+                            <tr>
+                                <th>Canal</th>
+                                <th>Uso</th>
+                                <th>Ventajas</th>
+                                <th>Probar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Stores Oficiales</td>
+                                <td>Distribución pública</td>
+                                <td>Alcance masivo</td>
+                                <td><button class="btn-small" data-channel="store">Simular</button></td>
+                            </tr>
+                            <tr>
+                                <td>TestFlight (iOS)</td>
+                                <td>Pruebas beta</td>
+                                <td>Hasta 100 testers</td>
+                                <td><button class="btn-small" data-channel="testflight">Simular</button></td>
+                            </tr>
+                            <tr>
+                                <td>Play Console (Android)</td>
+                                <td>Pruebas internas</td>
+                                <td>Rápida distribución</td>
+                                <td><button class="btn-small" data-channel="play-console">Simular</button></td>
+                            </tr>
+                            <tr>
+                                <td>Direct Download</td>
+                                <td>Empresas/Privado</td>
+                                <td>Control total</td>
+                                <td><button class="btn-small" data-channel="direct">Simular</button></td>
+                            </tr>
+                            <tr>
+                                <td>Enterprise</td>
+                                <td>Distribución corporativa</td>
+                                <td>Sin stores públicos</td>
+                                <td><button class="btn-small" data-channel="enterprise">Simular</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>Tipos de Pruebas</h3>
+                    <div class="test-types">
+                        <div class="test-item">
+                            <h4>Pruebas Internas</h4>
+                            <p>Equipo de desarrollo y testers internos</p>
+                            <ul>
+                                <li>Máximo: 100 testers</li>
+                                <li>Duración: 90 días</li>
+                                <li>Actualizaciones rápidas</li>
+                            </ul>
+                            <button class="btn-test" data-test="internal">Configurar</button>
+                        </div>
+                        <div class="test-item">
+                            <h4>Pruebas Cerradas</h4>
+                            <p>Grupo limitado de testers externos</p>
+                            <ul>
+                                <li>Máximo: 2000 testers</li>
+                                <li>Duración: 90 días</li>
+                                <li>Feedback controlado</li>
+                            </ul>
+                            <button class="btn-test" data-test="closed">Configurar</button>
+                        </div>
+                        <div class="test-item">
+                            <h4>Pruebas Abiertas</h4>
+                            <p>Cualquier usuario puede probar</p>
+                            <ul>
+                                <li>Testers ilimitados</li>
+                                <li>Duración indefinida</li>
+                                <li>Público general</li>
+                            </ul>
+                            <button class="btn-test" data-test="open">Configurar</button>
+                        </div>
+                    </div>
+                    <div id="testConfig" class="config-panel"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Simulador de Distribución</h3>
+                    <div class="distribution-simulator">
+                        <div class="simulator-controls">
+                            <label>
+                                <input type="radio" name="distType" value="internal" checked> Interna
+                            </label>
+                            <label>
+                                <input type="radio" name="distType" value="closed"> Cerrada
+                            </label>
+                            <label>
+                                <input type="radio" name="distType" value="open"> Abierta
+                            </label>
+                            
+                            <input type="number" id="testerCount" placeholder="Número de testers" min="1" max="1000" value="50">
+                            <button id="simulateDistribution" class="btn-primary">Simular Distribución</button>
+                        </div>
+                        <div id="distributionResult" class="simulator-result"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Escenarios de Uso</h3>
+                    <div class="usage-scenarios">
+                        <div class="scenario">
+                            <h4>🚀 Startup Rápido</h4>
+                            <p><strong>Canales:</strong> TestFlight + Play Console Beta</p>
+                            <p><strong>Ventaja:</strong> Feedback rápido con usuarios reales</p>
+                        </div>
+                        <div class="scenario">
+                            <h4>🏢 Empresa Corporativa</h4>
+                            <p><strong>Canales:</strong> Distribución Enterprise</p>
+                            <p><strong>Ventaja:</strong> Control total sobre la distribución</p>
+                        </div>
+                        <div class="scenario">
+                            <h4>🌎 Mercado Global</h4>
+                            <p><strong>Canales:</strong> Play Store + App Store</p>
+                            <p><strong>Ventaja:</strong> Alcance máximo de usuarios</p>
+                        </div>
+                    </div>
+                    <button id="showScenarios" class="btn-primary">Más Escenarios</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="references">
+            <h3>📚 Referencias y Recursos</h3>
+            <div class="reference-links">
+                <div class="reference-category">
+                    <h4>Documentación Oficial</h4>
+                    <ul>
+                        <li><a href="https://developer.android.com/guide" target="_blank">Android Developer Guide</a></li>
+                        <li><a href="https://developer.apple.com/ios/" target="_blank">Apple iOS Developer</a></li>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Sensor_APIs" target="_blank">MDN Web Sensors API</a></li>
+                        <li><a href="https://reactnative.dev/docs/getting-started" target="_blank">React Native Docs</a></li>
+                        <li><a href="https://flutter.dev/docs" target="_blank">Flutter Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="reference-category">
+                    <h4>Herramientas</h4>
+                    <ul>
+                        <li><a href="https://developer.android.com/studio" target="_blank">Android Studio</a></li>
+                        <li><a href="https://developer.apple.com/xcode/" target="_blank">Xcode</a></li>
+                        <li><a href="https://capacitorjs.com/" target="_blank">Capacitor</a></li>
+                        <li><a href="https://cordova.apache.org/" target="_blank">Apache Cordova</a></li>
+                        <li><a href="https://expo.dev/" target="_blank">Expo</a></li>
+                    </ul>
+                </div>
+                <div class="reference-category">
+                    <h4>Plataformas</h4>
+                    <ul>
+                        <li><a href="https://play.google.com/console" target="_blank">Google Play Console</a></li>
+                        <li><a href="https://appstoreconnect.apple.com" target="_blank">App Store Connect</a></li>
+                        <li><a href="https://developer.huawei.com/consumer/en/service/josp/agc/index.html" target="_blank">Huawei AppGallery</a></li>
+                        <li><a href="https://developer.amazon.com/apps-and-games" target="_blank">Amazon Appstore</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="version-control">
+            <h4>🔄 Control de Versiones</h4>
+            <div class="version-info">
+                <p><strong>Versión Actual:</strong> <span id="version">1.0.0</span></p>
+                <p><strong>Última Actualización:</strong> <span id="lastUpdate">25/11/2025</span></p>
+                <p><strong>Próxima Versión:</strong> 1.1.0 (Planeada para Diciembre 2025)</p>
+            </div>
+            <div class="version-actions">
+                <button id="checkUpdate" class="btn-secondary">Verificar Actualizaciones</button>
+                <button id="viewChangelog" class="btn-secondary">Ver Changelog</button>
+                <button id="exportProject" class="btn-primary">Exportar Proyecto</button>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Tutorial Completo de Desarrollo de Aplicaciones Móviles. Todos los derechos reservados.</p>
+            <p>Este proyecto educativo fue desarrollado como guía completa para el desarrollo de aplicaciones móviles modernas.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/sensors.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/packaging.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <!-- Script de redirección automática -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔍 Verificando autenticación en index.html...');
+            
+            const userData = localStorage.getItem('currentUser');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (!userData) {
+                console.log('❌ No hay usuario loggeado, redirigiendo a login...');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 500);
+            } else {
+                console.log('✅ Usuario loggeado encontrado');
+                try {
+                    const user = JSON.parse(userData);
+                    console.log('Usuario:', user);
+                    
+                    if (loginBtn) {
+                        loginBtn.textContent = `👤 ${user.email}`;
+                        loginBtn.style.background = '#48bb78';
+                        loginBtn.onclick = function() {
+                            window.location.href = 'dashboard.html';
+                        };
+                    }
+                } catch (error) {
+                    console.error('Error parseando usuario:', error);
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'login.html';
+                }
+            }
+        });
+    </script>
+
+    <!-- Service Worker para funcionalidad offline -->
+    <script>
+        // Registrar Service Worker para offline
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(function(registration) {
+                        console.log('✅ Service Worker registrado con éxito:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('❌ Error registrando Service Worker:', error);
+                    });
+            });
+        }
+
+        // Verificar funcionalidad offline
+        function checkOfflineSupport() {
+            console.log('📱 App funciona offline:', !!navigator.serviceWorker);
+            console.log('💾 Almacenamiento disponible:', 'indexedDB' in window ? 'Sí' : 'No');
+            
+            // Verificar si está instalada como PWA
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                console.log('📱 Ejecutándose como app instalada');
+            } else {
+                console.log('🌐 Ejecutándose en navegador');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', checkOfflineSupport);
+    </script>
+    <!-- Al final de index.html, antes de </body> -->
+<script>
+// Verificar e instalar Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js')
+    .then(() => console.log('✅ App lista para funcionar offline'))
+    .catch(error => console.log('❌ Error offline:', error));
+}
+
+// Verificar si estamos offline
+function checkOfflineStatus() {
+  const isOffline = !navigator.onLine;
+  console.log('📡 Estado conexión:', isOffline ? 'OFFLINE' : 'ONLINE');
+  
+  if (isOffline) {
+    console.log('🎯 La app funciona completamente offline');
+  }
+}
+
+// Escuchar cambios de conexión
+window.addEventListener('online', checkOfflineStatus);
+window.addEventListener('offline', checkOfflineStatus);
+document.addEventListener('DOMContentLoaded', checkOfflineStatus);
+</script>
+</body>
+</html>
